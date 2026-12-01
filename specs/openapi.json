@@ -25097,6 +25097,18 @@
                         }
                       ]
                     }
+                  },
+                  "WhatsApp monthly limit reached": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "1784636f-337d-44ef-8e5f-4aaadac491d5",
+                      "errors": [
+                        {
+                          "code": "whatsapp_monthly_limit_reached",
+                          "message": "Monthly limit of 100,000 WhatsApp message sends reached. Sending resumes on the 1st of next month. To keep sending, contact your account manager."
+                        }
+                      ]
+                    }
                   }
                 },
                 "schema": {
@@ -32929,6 +32941,31 @@
               }
             }
           },
+          "422": {
+            "description": "unprocessable entity - data is not a string or an object, or a string field such as call_id or phone_number is a list or object",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Invalid data type": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": null,
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "field": "data",
+                          "message": "data must be a string or an object"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/error"
+                }
+              }
+            }
+          },
           "default": {
             "description": "Unexpected error",
             "content": {
@@ -34651,8 +34688,16 @@
             "example": []
           },
           "data": {
-            "type": "object",
-            "description": "The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.",
+            "oneOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "string",
+                "example": "abc123"
+              }
+            ],
+            "description": "The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.",
             "example": {
               "masterContactID": "abc123",
               "DNIS": "+18005551212"
@@ -47376,9 +47421,17 @@
             "example": "aws_connect"
           },
           "data": {
-            "type": "object",
-            "description": "Additional metadata about the call",
-            "nullable": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "nullable": true
+              },
+              {
+                "type": "string",
+                "example": "abc123"
+              }
+            ],
+            "description": "Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses.",
             "example": {
               "key": "value"
             }
