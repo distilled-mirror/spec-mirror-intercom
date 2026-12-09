@@ -18317,7 +18317,7 @@
           "Conversations"
         ],
         "operationId": "manageConversation",
-        "description": "For managing conversations you can:\n- Close a conversation\n- Snooze a conversation to reopen on a future date\n- Open a conversation which is `snoozed` or `closed`\n- Assign a conversation to an admin and/or team.\n\n{% admonition type=\"info\" name=\"Sending messages\" %}\nTo send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).\n{% /admonition %}\n",
+        "description": "For managing conversations you can:\n- Close a conversation\n- Snooze a conversation to reopen on a future date\n- Open a conversation which is `snoozed` or `closed`\n- Assign a conversation to an admin and/or team.\n\n{% admonition type=\"info\" name=\"Sending messages\" %}\nTo send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).\n{% /admonition %}\n\nIf the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace.\n",
         "responses": {
           "200": {
             "description": "Assign a conversation",
