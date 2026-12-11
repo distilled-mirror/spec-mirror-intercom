@@ -16627,7 +16627,7 @@
           "Conversations"
         ],
         "operationId": "createConversation",
-        "description": "You can create a conversation that has been initiated by a contact (ie. user or lead).\nThe conversation can be an in-app message only.\n\n{% admonition type=\"info\" name=\"Sending for visitors\" %}\nYou can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`.\nThis visitor will be automatically converted to a contact with a lead role once the conversation is created.\n{% /admonition %}\n\nThis will return the Message model that has been created.\n\n",
+        "description": "You can create a conversation that has been initiated by a contact (ie. user or lead).\nBy default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.\n\n{% admonition type=\"info\" name=\"Sending for visitors\" %}\nYou can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`.\nThis visitor will be automatically converted to a contact with a lead role once the conversation is created.\n{% /admonition %}\n\nThis will return the Message model that has been created.\n\n",
         "responses": {
           "200": {
             "description": "conversation created",
@@ -35562,7 +35562,7 @@
       "article_statistics": {
         "title": "Article Statistics",
         "type": "object",
-        "description": "The statistics of an article.",
+        "description": "The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out.",
         "nullable": true,
         "properties": {
           "type": {
@@ -35576,10 +35576,10 @@
           },
           "views": {
             "type": "integer",
-            "description": "The number of total views the article has received.",
+            "description": "The number of views the article has received, as a single total rather than per period.",
             "example": 10
           },
-          "conversions": {
+          "conversations": {
             "type": "integer",
             "description": "The number of conversations started from the article.",
             "example": 0
@@ -37258,14 +37258,12 @@
           },
           "signed_up_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
             "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
             "example": 1571672154
@@ -40926,14 +40924,12 @@
           },
           "signed_up_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
             "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
             "example": 1571672154
@@ -41090,6 +41086,11 @@
             "format": "date-time",
             "description": "The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used. This field is only recommneded for migrating past conversations from another source into Intercom.",
             "example": 1671028894
+          },
+          "message_type": {
+            "type": "string",
+            "description": "The type of message to create. Set to `email` to create the conversation on the email channel; `subject` is then required. When omitted, the conversation is created as an in-app message.",
+            "example": "email"
           },
           "brand_id": {
             "type": "string",
@@ -41310,7 +41311,7 @@
           "created_at_before": {
             "type": "integer",
             "description": "The end date that you request data for. It must be formatted as a unix timestamp.",
-            "example": 1527811200
+            "example": 1530316800
           }
         },
         "required": [
@@ -46242,13 +46243,13 @@
           },
           "resource_id": {
             "type": "string",
-            "description": "The id of the resource created during job execution (e.g. ticket id)",
+            "description": "The id of the resource created during job execution (e.g. ticket id).",
             "example": 123,
             "nullable": true
           },
           "resource_url": {
             "type": "string",
-            "description": "The url of the resource created during job exeuction. Use this url to fetch the resource.",
+            "description": "The url of the resource created during job execution. Use this url to fetch the resource.",
             "example": "http://api.intercom.io/tickets/123",
             "nullable": true
           }
@@ -49574,14 +49575,12 @@
           },
           "signed_up_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
             "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
-            "format": "date-time",
             "nullable": true,
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
             "example": 1571672154
